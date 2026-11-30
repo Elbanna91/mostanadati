@@ -13,6 +13,8 @@
 ![Encryption](https://img.shields.io/badge/encryption-AES--256--GCM-2e7d32)
 ![Language](https://img.shields.io/badge/UI-العربية%20%7C%20English-f59e0b)
 
+**[⬇️ تنزيل · Download](https://github.com/Elbanna91/mostanadati/releases/latest/download/Mostanadati-Setup-2.0.2.exe)**
+
 [العربية](#-العربية) · [English](#-english)
 
 </div>
@@ -57,7 +59,7 @@
 
 ### التشغيل
 
-1. نزّل ملف التثبيت `Mostanadati-Setup-2.0.2.exe` وشغّله.
+1. **[⬇️ نزّل ملف التثبيت Mostanadati-Setup-2.0.2.exe](https://github.com/Elbanna91/mostanadati/releases/latest/download/Mostanadati-Setup-2.0.2.exe)** وشغّله. (لو ويندوز ظهّر رسالة "Windows protected your PC" دوس **More info** ثم **Run anyway**.)
 2. أول مرة هيسألك تحط باسورد (ننصح بيه)، وتقدر تكمّل من غيره وتحطه بعدين.
 3. ابدأ بإضافة نفسك وعيلتك، وبعدين ضيف المستندات.
 
@@ -114,7 +116,7 @@ No more scrolling through your phone's gallery or digging through a drawer for a
 
 ### Getting started
 
-1. Download and run `Mostanadati-Setup-2.0.2.exe`.
+1. **[⬇️ Download Mostanadati-Setup-2.0.2.exe](https://github.com/Elbanna91/mostanadati/releases/latest/download/Mostanadati-Setup-2.0.2.exe)** and run it. (If SmartScreen says "Windows protected your PC", click **More info**, then **Run anyway**.)
 2. On first launch, choose a password (recommended) or continue without one and set it later.
 3. Add yourself and your family, then start adding documents.
 
