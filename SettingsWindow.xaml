@@ -1,0 +1,118 @@
+﻿<Window x:Class="FamilyDocs.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:FamilyDocs"
+        Title="{l:T 'الإعدادات'}" Width="580" Height="700"
+        FlowDirection="{l:Flow}" FontFamily="{StaticResource UiFont}" Background="{StaticResource BgBrush}"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="{l:T 'الإعدادات'}" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+
+            <!-- Language -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xF2B7;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{l:T 'اللغة'}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="ArBtn" Content="العربية" Padding="18,6" Margin="0,0,8,0" Click="Arabic_Click"/>
+                        <Button x:Name="EnBtn" Content="English" Padding="18,6" Click="English_Click"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                               Text="{l:T 'البرنامج هيقفل ويفتح تاني باللغة الجديدة. الأسماء اللي إنت كتبتها (الأشخاص والمستندات) مش بتتترجم.'}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Security -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{l:T 'الحماية بالباسورد'}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="SecurityStatus" Margin="0,10,0,0" FontSize="14"/>
+                    <WrapPanel Margin="0,12,0,0">
+                        <Button x:Name="CreatePassBtn" Style="{StaticResource PrimaryButton}" Content="{l:T 'عمل باسورد'}" Click="CreatePass_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="ChangePassBtn" Content="{l:T 'تغيير الباسورد'}" Click="ChangePass_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="RemovePassBtn" Style="{StaticResource DangerButton}" Content="{l:T 'إلغاء الباسورد'}" Click="RemovePass_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Reminders -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{l:T 'تنبيهات انتهاء الصلاحية'}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="{l:T 'نبّهني قبل ما المستند ينتهي بـ'}" VerticalAlignment="Center" FontSize="14"/>
+                        <ComboBox x:Name="DaysBox" Width="110" Margin="10,0" SelectionChanged="Days_Changed"/>
+                    </StackPanel>
+                    <CheckBox x:Name="StartupCheck" Margin="0,12,0,0"
+                              Checked="Startup_Toggled" Unchecked="Startup_Toggled"><TextBlock TextWrapping="Wrap" Text="{l:T 'نبّهني أول ما أفتح الكمبيوتر لو فيه مستند قرب ينتهي'}"/></CheckBox>
+                    <TextBlock Style="{StaticResource Hint}" Margin="26,4,0,0"
+                               Text="{l:T 'التنبيه بيقول عدد المستندات بس، من غير أسماء — عشان الخصوصية.'}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Backup -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE753;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{l:T 'النسخ الاحتياطي'}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                               Text="{l:T 'اختار فولدر على فلاشة أو هارد خارجي، أو فولدر Google Drive / OneDrive عشان النسخة تترفع على النت لوحدها. لو البرنامج عليه باسورد، النسخة الاحتياطية بتبقى متشفّرة بنفس الباسورد.'}"/>
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T 'فولدر النسخ الاحتياطي'}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="BackupFolderBox" IsReadOnly="True" FlowDirection="LeftToRight"/>
+                        <Button Grid.Column="1" Content="{l:T 'اختيار...'}" Margin="8,0,0,0" Click="ChooseFolder_Click"/>
+                    </Grid>
+                    <CheckBox x:Name="AutoBackupCheck" Margin="0,12,0,0" Content="{l:T 'اعمل نسخة احتياطية تلقائي كل أسبوع'}"
+                              Checked="AutoBackup_Toggled" Unchecked="AutoBackup_Toggled"/>
+                    <TextBlock x:Name="LastBackupText" Style="{StaticResource Hint}" Margin="0,8,0,0"/>
+                    <WrapPanel Margin="0,12,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Content="{l:T 'اعمل نسخة دلوقتي'}" Click="BackupNow_Click" Margin="0,0,8,0"/>
+                        <Button Content="{l:T 'استرجاع من نسخة احتياطية...'}" Click="Restore_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Lists -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource IconFont}" FontSize="18" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{l:T 'القوائم'}" FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                               Text="{l:T 'لو كتبت حاجة غلط في القوائم اللي بتختار منها، تقدر تصلّحها أو تمسحها من هنا، أو ترجّع القائمة زي ما كانت.'}"/>
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T 'أنواع المستندات في كل قسم'}"/>
+                    <WrapPanel x:Name="TypesPanel"/>
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T 'الأشخاص'}"/>
+                    <WrapPanel>
+                        <Button Content="{l:T 'صلة القرابة'}" Click="EditRelations_Click" Margin="0,0,8,8"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T 'عن البرنامج'}" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="AboutText" Style="{StaticResource Hint}" Margin="0,8,0,0"/>
+                    <Button Content="{l:T 'افتح فولدر البيانات'}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OpenData_Click"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

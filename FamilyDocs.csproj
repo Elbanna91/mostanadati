@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Mostanadati</AssemblyName>
+    <RootNamespace>FamilyDocs</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>2.0.2</Version>
+    <Authors>HassanElbanna</Authors>
+    <Copyright>© 2026 HassanElbanna. All rights reserved.</Copyright>
+    <Product>مستنداتي</Product>
+    <Company>HassanElbanna</Company>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+</Project>

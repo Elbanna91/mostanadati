@@ -1,0 +1,63 @@
+﻿<Window x:Class="FamilyDocs.DocumentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:FamilyDocs"
+        Title="{l:T 'مستند'}" Width="500" SizeToContent="Height"
+        FlowDirection="{l:Flow}" FontFamily="{StaticResource UiFont}" Background="{StaticResource BgBrush}"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="24">
+        <TextBlock x:Name="Header" Text="{l:T 'إضافة مستند'}" FontSize="18" FontWeight="Bold"/>
+
+        <TextBlock Style="{StaticResource Label}" Text="{l:T 'الملف'}"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="FileBox" IsReadOnly="True" Text="{l:T 'لسه مختارتش ملف'}"/>
+            <Button Grid.Column="1" x:Name="PickBtn" Content="{l:T 'اختيار ملف...'}" Margin="8,0,0,0" Click="Pick_Click"/>
+        </Grid>
+
+        <TextBlock Style="{StaticResource Label}" Text="{l:T 'اسم المستند'}"/>
+        <TextBox x:Name="TitleBox"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Style="{StaticResource Label}" Text="{l:T 'النوع'}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="TypeBox" IsEditable="True" SelectionChanged="Type_Changed"/>
+                    <Button Grid.Column="1" Style="{StaticResource IconButton}" Content="&#xE70F;" Margin="4,0,0,0"
+                            ToolTip="{l:T 'تعديل قائمة الأنواع (إضافة / تغيير اسم / مسح)'}" Click="EditTypes_Click"/>
+                </Grid>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Style="{StaticResource Label}" Text="{l:T 'بتاع مين؟'}"/>
+                <ComboBox x:Name="PersonBox" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            </StackPanel>
+        </Grid>
+
+        <CheckBox x:Name="HasExpiry" Content="{l:T 'المستند ده ليه تاريخ انتهاء'}" Margin="0,16,0,0"
+                  Checked="Expiry_Toggled" Unchecked="Expiry_Toggled"/>
+        <DatePicker x:Name="ExpiryPicker" Margin="0,8,0,0" IsEnabled="False" SelectedDateFormat="Long"/>
+        <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                   Text="{l:T 'هنبّهك قبل ما المستند ينتهي عشان تلحق تجدده.'}"/>
+
+        <TextBlock Style="{StaticResource Label}" Text="{l:T 'ملاحظات (اختياري) — مثلاً رقم المستند أو مكان الأصل'}"/>
+        <TextBox x:Name="NotesBox" Height="64" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"/>
+
+        <TextBlock x:Name="Error" Foreground="{StaticResource DangerBrush}" Margin="0,10,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="{l:T 'إلغاء'}" IsCancel="True" Margin="0,0,8,0"/>
+            <Button x:Name="OkBtn" Style="{StaticResource PrimaryButton}" Content="{l:T 'حفظ'}" IsDefault="True" Click="Ok_Click" Padding="24,8"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
